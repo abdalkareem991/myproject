@@ -1,0 +1,74 @@
+/* Basic color system */
+:root{
+    --color-bg: #0f1724;       /* dark blue-gray background */
+    --color-surface: #0b1220;  /* slightly darker surface */
+    --color-text: #e6eef8;     /* light text */
+    --color-muted: #9fb0c8;    /* muted text */
+    --color-primary: #3b82f6;  /* blue */
+    --color-secondary: #06b6d4;/* cyan */
+    --color-accent: #f59e0b;   /* amber */
+    --color-danger: #ef4444;   /* red */
+}
+
+/* Page defaults */
+html,body{
+    height:100%;
+    margin:0;
+    background:var(--color-bg);
+    color:var(--color-text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+}
+
+/* Surfaces */
+.container{
+    background:linear-gradient(180deg, var(--color-surface), rgba(11,18,32,0.85));
+    color:var(--color-text);
+    padding:1rem;
+    border-radius:8px;
+    box-shadow:0 6px 20px rgba(2,6,23,0.6);
+}
+
+/* Typography color helpers */
+.muted{ color:var(--color-muted); }
+.primary{ color:var(--color-primary); }
+.secondary{ color:var(--color-secondary); }
+.accent{ color:var(--color-accent); }
+.danger{ color:var(--color-danger); }
+
+/* Buttons */
+.button{
+    display:inline-block;
+    padding:0.5rem 0.9rem;
+    border-radius:6px;
+    background:var(--color-primary);
+    color:white;
+    text-decoration:none;
+    border:1px solid rgba(255,255,255,0.04);
+    transition:transform .08s ease, box-shadow .08s ease;
+}
+.button:hover{ transform:translateY(-2px); box-shadow:0 8px 20px rgba(59,130,246,0.12); }
+.button.secondary{ background:var(--color-secondary); }
+.button.ghost{
+    background:transparent;
+    border:1px solid rgba(255,255,255,0.08);
+    color:var(--color-text);
+}
+
+/* Links */
+a{ color:var(--color-primary); text-decoration:underline; }
+a:focus, a:hover{ color:var(--color-accent); outline:2px dashed rgba(245,158,11,0.18); outline-offset:3px; }
+
+/* Utility */
+.bg-primary{ background:var(--color-primary); color:white; }
+.bg-secondary{ background:var(--color-secondary); color:white; }
+.text-center{ text-align:center; }
+
+/* Accessible focus */
+:focus{ outline:3px solid rgba(59,130,246,0.18); outline-offset:2px; }
+
+/* Small responsive tweak */
+@media (max-width:600px){
+    .container{ padding:0.75rem; border-radius:6px; }
+}
